@@ -18,7 +18,7 @@ require("bufferline").setup({
 		mode = "buffers",
 		themable = true,
 		show_duplicate_prefix = true,
-		separator_style = "slant",
+		separator_style = "rounded",
 		always_show_bufferline = true,
 		diagnostics = "nvim_lsp",
 
@@ -59,7 +59,7 @@ require("bufferline").setup({
 
 		-- ---------- Main ----------
 		fill = {
-			fg = tabline.fg,
+			fg = tabline.bg,
 			bg = tabline.bg,
 		},
 
@@ -127,8 +127,8 @@ require("bufferline").setup({
 		},
 
 		separator_selected = {
-			fg = tabline.bg,
-			bg = tabline_sel.bg,
+			fg = tabline_sel.bg,
+			bg = tabline.bg,
 		},
 		-- ---------- Separators ----------
 

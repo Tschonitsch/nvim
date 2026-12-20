@@ -10,29 +10,40 @@ local capabilities = require("cmp_nvim_lsp").default_capabilities()
 local servers = {
 	html = {},
 	cssls = {},
+
+    -- javascript
 	vtsls = {},
 	eslint = {},
 	jsonls = {},
-	bashls = {},
+	bashls = {
+		filetypes = { "bash", "sh", "zsh" },
+		settings = {
+			bashIde = {
+				globPattern = "*@(.sh|.inc|.bash|.command|.zsh|.zshrc|.zshenv|.zprofile|.zlogin|.zlogout)",
+			},
+		},
+	},
+
+    -- Java
 	jdtls = {},
 	pyright = {},
 	marksman = {},
 	clangd = {},
-	arduino_language_server = {
-		cmd = {
-			"arduino-language-server",
-			"-cli",
-			"/usr/sbin/arduino-cli",
-			"-cli-config",
-			vim.fn.expand("~/.arduino15/arduino-cli.yaml"),
-			"-fqbn",
-			"arduino:avr:uno",
-			"-clangd",
-			vim.fn.expand("~/.local/share/nvim/mason/bin/clangd"),
-		},
-		filetypes = { "arduino" },
-		root_markers = { "sketch.yaml", ".git" },
-	},
+    arduino_language_server = {
+        cmd = {
+            "arduino-language-server",
+            "-clangd",
+            "/usr/bin/clangd",
+            "-cli",
+            "/usr/sbin/arduino-cli",
+            "-cli-config",
+            vim.fn.expand("~/.arduino15/arduino-cli.yaml"),
+            "-fqbn",
+            "arduino:avr:uno",
+        },
+        filetypes = { "arduino" },
+        root_markers = { "sketch.yaml" },
+    },
 	qmlls = {
 		cmd = {
 			"qmlls",
@@ -78,7 +89,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 for server, config in pairs(servers) do
-	config.capabilities = capabilities
+	if server ~= "arduino_language_server" then
+		config.capabilities = capabilities
+	end
+
 	vim.lsp.config(server, config)
 	vim.lsp.enable(server)
 end

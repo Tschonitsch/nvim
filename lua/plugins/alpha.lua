@@ -23,7 +23,8 @@ dashboard.section.buttons.val = {
 	dashboard.button("o", "  Open Recent Files", "::Telescope oldfiles <CR>"),
 	dashboard.button("v", "  Neovim Config", ":e ~/.config/nvim/ <CR>"),
 	dashboard.button("h", "  Hyprland Config", ":e ~/.config/hypr/ <CR>"),
-	dashboard.button("s", "  Quickshell Config", ":e ~/.config/quickshell/ <CR>"),
+	-- dashboard.button("s", "  Quickshell Config", ":e ~/.config/quickshell/ <CR>"),
+	dashboard.button("t", "  Typing test", ":Typr<CR>"),
 	dashboard.button("u", "  Update Nvim Plugins", ":Lazy update<CR>"),
 	dashboard.button("q", "  Quit Neovim", ":qa<CR>"),
 }

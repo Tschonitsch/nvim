@@ -28,8 +28,8 @@ vim.keymap.set("n", "<leader>tn", "<cmd>enew<CR>", { desc = "New Buffer" }) -- N
 -- ---------- Buffers ----------
 
 -- ---------- Visual Mode ----------
-vim.keymap.set("v", "<", "<gv", opts)
-vim.keymap.set("v", ">", ">gv", opts)
+vim.keymap.set("v", ">", "<gv", opts)
+vim.keymap.set("v", "<", ">gv", opts)
 -- ---------- Visual Mode ----------
 
 -- ---------- Terminal ----------

@@ -10,12 +10,14 @@
 require("lazy").setup({
 
 	-- ---------- UI & Appearance ----------
+    -- Discord rpc
+    {'vyfor/cord.nvim'},
 
 	-- Startup dashboard
 	{ "goolord/alpha-nvim", dependencies = { "nvim-mini/mini.icons", "nvim-lua/plenary.nvim" } },
 
 	-- Buffers
-	{ "akinsho/bufferline.nvim", dependencies = "nvim-tree/nvim-web-devicons" },
+	{ "Tschonitsch/bufferline.nvim", dependencies = "nvim-tree/nvim-web-devicons" },
 
 	-- Status line
 	{ "nvim-lualine/lualine.nvim" },
@@ -105,11 +107,16 @@ require("lazy").setup({
 
 	-- ---------- Git ----------
 	-- Shows Git changes directly in the sign column
-	{ "lewis6991/gitsigns.nvim" },
+	{ "lewis6991/gitsigns.nvim", dependencies = { "nvzone/volt"} },
 	-- ---------- Git ----------
 
 	-- ---------- Terminal ----------
 	-- Toggle an integrated terminal
 	{ "akinsho/toggleterm.nvim" },
 	-- ---------- Terminal ----------
+
+    -- ---------- Typeing speed test ----------
+    { "nvzone/typr", dependencies = "nvzone/volt", opts = {}, cmd = { "Typr", "TyprStats" }, },
+    -- ---------- Typeing speed test ----------
+
 }, { root = vim.fn.stdpath("config") .. "/lazy" })
