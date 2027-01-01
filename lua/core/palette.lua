@@ -1,39 +1,39 @@
 local palette = {
 
     ---------- Base ----------
-    bg = "#161312",
-    fg = "#e9e1df",
+    bg = "#121413",
+    fg = "#e3e2e0",
     ---------- Base ----------
 
     ---------- Primary ----------
-    primary = "#e0bfb9",
-    on_primary = "#402b27",
-    primary_container = "#58413d",
-    on_primary_container = "#fddbd4",
-    inverse_primary = "#715953",
+    primary = "#b9cbc0",
+    on_primary = "#25342d",
+    primary_container = "#3b4a42",
+    on_primary_container = "#d5e7dc",
+    inverse_primary = "#52625a",
     ---------- Primary ----------
 
     ---------- Secondary ----------
-    secondary = "#d8c2bd",
-    on_secondary = "#3b2d2a",
-    secondary_container = "#534340",
-    on_secondary_container = "#f5ddd9",
+    secondary = "#bfc9c2",
+    on_secondary = "#2a322e",
+    secondary_container = "#404944",
+    on_secondary_container = "#dbe5de",
     ---------- Secondary ----------
 
     ---------- Tertiary ----------
-    tertiary = "#e7bdb4",
-    on_tertiary = "#442a24",
-    tertiary_container = "#5d3f39",
-    on_tertiary_container = "#ffdad3",
+    tertiary = "#b3ccbf",
+    on_tertiary = "#1f352b",
+    tertiary_container = "#354b41",
+    on_tertiary_container = "#cfe9da",
     ---------- Tertiary ----------
 
     ---------- Surface ----------
-    surface = "#161312",
-    on_surface = "#e9e1df",
-    surface_variant = "#4a4645",
-    on_surface_variant = "#ccc5c3",
-    inverse_surface = "#e9e1df",
-    inverse_on_surface = "#332f2f",
+    surface = "#121413",
+    on_surface = "#e3e2e0",
+    surface_variant = "#464746",
+    on_surface_variant = "#c7c6c4",
+    inverse_surface = "#e3e2e0",
+    inverse_on_surface = "#30312f",
     ---------- Surface ----------
 
     ---------- Error ----------
@@ -44,8 +44,8 @@ local palette = {
     ---------- Error ----------
 
     ---------- Outline ----------
-    outline = "#968f8e",
-    outline_variant = "#4a4645",
+    outline = "#91918f",
+    outline_variant = "#464746",
     ---------- Outline ----------
 }
 

@@ -7,10 +7,28 @@
 
 local c = require("core.palette")
 
+-- ---------- Hintergrund der Leiste ----------
+-- Fest aus der StatusLine-Farbe gebaut statt theme = "auto", damit der
+-- Hintergrund beim Neustart und beim Hot Reload gleich aussieht.
+local statusline = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false })
+
+-- nvim_get_hl liefert Zahlen, lualine erwartet aber "#rrggbb"
+local function to_hex(color)
+    return color and string.format("#%06x", color) or "NONE"
+end
+
+local bar = { fg = to_hex(statusline.fg), bg = to_hex(statusline.bg) }
+
+local bar_theme = {}
+for _, mode in ipairs({ "normal", "insert", "visual", "replace", "command", "terminal", "inactive" }) do
+    bar_theme[mode] = { a = bar, b = bar, c = bar }
+end
+-- ---------- Hintergrund der Leiste ----------
+
 require("lualine").setup({
 
     options = {
-        theme = "auto",
+        theme = bar_theme,
         globalstatus = true,
         component_separators = { left = "", right = "" },
         section_separators = { left = "", right = "" },

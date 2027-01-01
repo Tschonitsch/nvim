@@ -44,19 +44,9 @@ local servers = {
         filetypes = { "arduino" },
         root_markers = { "sketch.yaml" },
     },
-	qmlls = {
-		cmd = {
-			"qmlls",
-			"-I",
-			"/usr/lib/qt6/qml",
-			"/usr/share/licenses/quickshell",
-		},
-		filetypes = { "qml" },
-		root_markers = {
-			".git",
-			"CMakeLists.txt",
-		},
-	},
+    qmlls = {
+        cmd = { "qmlls6" },
+    },
 	lua_ls = {
 		settings = {
 			Lua = {

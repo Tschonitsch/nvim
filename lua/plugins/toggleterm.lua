@@ -7,17 +7,21 @@
 --                __/ | __/ |
 --               |___/ |___/
 
+-- ---------- Colors Import ----------
+local palette = require("core.palette")
+-- ---------- Colors Import ----------
+
 -- ---------- Keybinds ----------
-vim.keymap.set("t", "<S-h>", "<C-\\><C-N>:vertical resize +5<CR>i") -- H: Resize Left
-vim.keymap.set("t", "<S-l>", "<C-\\><C-N>:vertical resize -5<CR>i") -- L: Resize Right
-vim.keymap.set("t", "<S-k>", "<C-\\><C-N>:resize +2<CR>i") -- K: Resize up
-vim.keymap.set("t", "<S-j>", "<C-\\><C-N>:resize -2<CR>i") -- J: Resize down
+vim.keymap.set("t", "<A-h>", "<C-\\><C-N>:vertical resize +5<CR>i") -- Alt+h: Resize Left
+vim.keymap.set("t", "<A-l>", "<C-\\><C-N>:vertical resize -5<CR>i") -- Alt+l: Resize Right
+vim.keymap.set("t", "<A-k>", "<C-\\><C-N>:resize +2<CR>i") -- Alt+k: Resize up
+vim.keymap.set("t", "<A-j>", "<C-\\><C-N>:resize -2<CR>i") -- Alt+j: Resize down
 -- ---------- Keybinds ----------
 
 -- ---------- Config ----------
 require("toggleterm").setup({
 	open_mapping = "<C-t>", -- Ctrl + t to open the terminal
-	direction = "vertical", -- vertical, horizontal, foat
+	direction = "float", -- vertical, horizontal, foat
 
 	size = function(term)
 		return vim.o.columns * 0.35
@@ -26,10 +30,19 @@ require("toggleterm").setup({
 	persist_size = false, -- false: Changes size depenting on window size
 	shade_terminals = false, -- false: Invis background
 
+    float_opts = {
+        border = "rounded", -- rounded, single, double, solid, shadow, none
+    },
+
 	highlights = {
 		Normal = {
 			guibg = "NONE",
 		},
+
+        FloatBorder = {
+            guifg = palette.primary,
+            guibg = "NONE",
+        },
 	},
 })
 -- ---------- Config ----------

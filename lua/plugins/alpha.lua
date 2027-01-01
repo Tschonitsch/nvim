@@ -26,6 +26,7 @@ dashboard.section.buttons.val = {
 	-- dashboard.button("s", "  Quickshell Config", ":e ~/.config/quickshell/ <CR>"),
 	dashboard.button("t", "  Typing test", ":Typr<CR>"),
 	dashboard.button("u", "  Update Nvim Plugins", ":Lazy update<CR>"),
+	dashboard.button("m", "  Update Mason LSP", ":MasonUpdate<CR>"),
 	dashboard.button("q", "  Quit Neovim", ":qa<CR>"),
 }
 -- ---------- Sortcuts ----------
